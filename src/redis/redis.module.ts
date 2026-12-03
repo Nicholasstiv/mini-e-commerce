@@ -16,6 +16,7 @@ export const REDIS = 'REDIS_CLIENT';
         const client = new Redis({
           host: config.get('REDIS_HOST', 'localhost'),
           port: Number(config.get('REDIS_PORT', 6379)),
+          db: Number(config.get('REDIS_DB', 0)),
           enableOfflineQueue: false,
           maxRetriesPerRequest: 1,
           retryStrategy: (times) => Math.min(times * 200, 2000),

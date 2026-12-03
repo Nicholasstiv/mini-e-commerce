@@ -1,4 +1,4 @@
-FROM docker.io/library/node:22-slim AS base
+FROM docker.io/library/node:24-slim AS base
 WORKDIR /app
 
 FROM base AS deps

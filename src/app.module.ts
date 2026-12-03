@@ -22,7 +22,7 @@ import { RedisModule } from './redis/redis.module';
         database: config.get('DB_NAME', 'orders'),
         autoLoadEntities: true,
         synchronize: false,
-        logging: ['query'],
+        logging: config.get('NODE_ENV') === 'test' ? false : ['query'],
       }),
     }),
     ProductsModule,
